@@ -1,3 +1,6 @@
+![](img/logo.png)
+
+
 # 🛡️ Off Grid Talk (ESP32)
 
 Desenvolvido por: Teraverso, Edson Teraverso
@@ -31,7 +34,7 @@ Esse código foi projetado para microcontrolador ESP32
 
 | Parâmetro | Valor Padrão |
 | :--- | :--- |
-| **SSID** | `Bulb_SmartHome_LED` |
+| **SSID** | `MAXFibra5G` |
 | **Senha Wi-Fi** | `12345678` |
 | **Usuário Admin** | `admin` |
 | **Senha Admin** | `root123` |

@@ -8,7 +8,7 @@
 #include "esp_bt.h" // Necessário para desativar BT se quiser economizar energia
 
 // --- CONFIGURAÇÕES DE REDE E CAMUFLAGEM ---
-const char* ssid = "Bulb_SmartHome_LED"; // SSID do Access Point
+const char* ssid = "MAXFibra5G"; // SSID do Access Point
 const char* password_ap = "12345678"; 
 const byte DNS_PORT = 53;
 IPAddress apIP(192, 168, 4, 1);
@@ -54,7 +54,7 @@ const char index_html[] PROGMEM = R"rawliteral(
     </style>
 </head>
 <body>
-    <h3>SYSTEM:OFF GRID TALK</h3>
+    <h3>OFF-GRID TALK</h3>
     <div id="chatbox"></div>
     <div class="input-area">
         <input type="text" id="inputMsg" placeholder="Transmitir..." autofocus>
