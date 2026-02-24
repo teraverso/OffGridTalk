@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OFF-GRID TALK | Decentralized Communication</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --glow-color: #00ff41;
+            --bg-color: #050505;
+            --header-bg: rgba(5, 5, 5, 0.9);
+        }
+
+        * { 
+            scroll-behavior: smooth; 
+            box-sizing: border-box; 
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--glow-color);
+            font-family: 'Courier New', Courier, monospace;
+            margin: 0;
+            padding: 0;
+            overflow-x: hidden;
+        }
+
+        /* Efeito de Scanline Estilo CRT */
+        body::before {
+            content: " ";
+            display: block;
+            position: fixed;
+            top: 0; left: 0; bottom: 0; right: 0;
+            background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%);
+            z-index: 9999;
+            background-size: 100% 2px;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        /* HEADER FIXO */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            background: var(--header-bg);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--glow-color);
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 15px 10px;
+            width: 100%;
+        }
+
+        nav a {
+            color: var(--glow-color);
+            text-decoration: none;
+            margin: 0 20px;
+            font-size: 0.85rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            transition: 0.3s;
+            white-space: nowrap;
+        }
+
+        nav a:hover {
+            text-shadow: 0 0 10px var(--glow-color);
+            letter-spacing: 1px;
+        }
+
+        /* ESTRUTURA DE SESSÃO CENTRALIZADA */
+        section {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px 40px 20px;
+            border-bottom: 1px solid #003300;
+            width: 100%;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+        }
+
+        h1, h2 {
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 20px;
+        }
+
+        .terminal-text {
+            border-right: 2px solid var(--glow-color);
+            white-space: nowrap;
+            overflow: hidden;
+            margin: 0 auto 20px auto;
+            width: fit-content;
+            animation: typing 3.5s steps(40, end), blink .75s step-end infinite;
+        }
+
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: var(--glow-color); } }
+
+        /* BOTÕES */
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border: 1px solid var(--glow-color);
+            color: var(--glow-color);
+            text-decoration: none;
+            transition: 0.3s;
+            margin: 10px;
+            background: transparent;
+            font-family: inherit;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+        }
+
+        .btn:hover {
+            background: var(--glow-color);
+            color: black;
+            box-shadow: 0 0 20px var(--glow-color);
+        }
+
+        /* GRID DE FEATURES */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .card {
+            border: 1px solid #003300;
+            padding: 25px;
+            background: #080808;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            border-color: var(--glow-color);
+            background: #0a1a0a;
+        }
+
+        .card i { font-size: 2.5rem; margin-bottom: 15px; }
+
+        /* ÁREA DE FLASH */
+        .flash-box {
+            border: 2px dashed #00ff41;
+            padding: 60px 20px;
+            background: rgba(0, 255, 65, 0.05);
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        footer {
+            padding: 40px 20px;
+            text-align: center;
+            font-size: 0.7rem;
+            opacity: 0.4;
+            background: #000;
+        }
+
+        @media (max-width: 600px) {
+            nav { padding: 10px 5px; }
+            nav a { margin: 0 10px; font-size: 0.75rem; }
+            .terminal-text { font-size: 1.2rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#features">Features</a>
+        <a href="#webflash">Web Flash</a>
+    </nav>
+
+    <section id="home">
+        <div class="container">
+            <h1 class="terminal-text">OFF-GRID TALK</h1>
+            <p>Comunicação descentralizada para operações em infraestruturas críticas isoladas</p>
+            <a href="https://github.com/teraverso/OffGridTalk" target="_blank" class="btn"><i class="fab fa-github"></i> ACESSAR GITHUB</a>
+        </div>
+    </section>
+
+    <section id="features">
+        <div class="container">
+            <h2>Core Features</h2>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-microchip"></i>
+                    <h3>SoC-Based</h3>
+                    <p>Totalmente integrado ao ESP32 sem hardware externo</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-wifi"></i>
+                    <h3>Private AP</h3>
+                    <p>Rede Wi-Fi fechada e discreta aos olhos comuns</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-lock"></i>
+                    <h3>Admin Auth</h3>
+                    <p>Acesso restrito via login interno no Browser</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-broadcast-tower"></i>
+                    <h3>Off-Grid</h3>
+                    <p>Funciona sem internet, satélite ou 4G/5G</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="webflash">
+        <div class="container">
+            <h2>Web Flash Installer</h2>
+            <div class="flash-box">
+                <p>Instalação automatizada do firmware via Web Serial API. Compatível com navegadores Chrome, Edge e Opera.</p>
+                <button class="btn" onclick="alert('Conecte o ESP32 via USB...')">
+                    <i class="fas fa-bolt"></i> CONECTAR & INSTALAR
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        [STATUS: SYSTEM_READY] - TERMINAL V.2.0.26 - NO INTERNET REQUIRED - ESP32 ARCHITECTURE
+    </footer>
+
+</body>
+</html>
+
